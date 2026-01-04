@@ -1,37 +1,29 @@
-import {
-  AfterViewInit,
-  Component,
-  Input,
-  OnDestroy,
-  OnInit,
-} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { AuthService } from './api/auth.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
 })
-export class AppComponent implements AfterViewInit {
-  @Input() isActive = false;
-  @Input() isLoggedOut = false;
+export class AppComponent implements OnInit {
+  isMenuOpen = false;
+  isLoggedIn = false;
 
-  // ngOnInit(): void {
-  //   this.isLoggedOut = !this.isLoggedOut;
-  // }
+  constructor(private authService: AuthService) {}
 
-  // ngOnDestroy(): void {
-  //   this.isLoggedOut = !this.isLoggedOut;
-  // }
-
-  ngAfterViewInit(): void {
-    this.isLoggedOut = !this.isLoggedOut;
+  ngOnInit(): void {
+    // Check if user is authenticated
+    const token = this.authService.getAuthToken();
+    this.isLoggedIn = !!token;
   }
 
-  showMenu() {
-    this.isActive = !this.isActive;
+  showMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
   }
 
-  logOut(isLoggedOut: boolean) {
-    this.isActive = !isLoggedOut;
+  logOut(isLoggedOut: boolean): void {
+    this.isMenuOpen = false;
+    this.isLoggedIn = !isLoggedOut;
   }
 }

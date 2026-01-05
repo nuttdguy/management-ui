@@ -1,7 +1,7 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling, withHashLocation } from '@angular/router';
 import { provideHttpClient, withInterceptors, withXsrfConfiguration, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { ApplicationConfig } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 
 import { AppComponent } from './app/app.component';
 import { APP_ROUTES, APP_ROUTE_CONFIG } from './app/app-routing.module';
@@ -32,5 +32,5 @@ if (environment.production) {
   import('@angular/core').then(core => core.enableProdMode());
 }
 
-bootstrapApplication(AppComponent, appConfig)
+bootstrapApplication(AppComponent, {...appConfig, providers: [provideZoneChangeDetection(), ...appConfig.providers]})
   .catch(err => console.error(err));

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
 import { AuthService } from '../api/auth.service';
@@ -8,7 +8,7 @@ import { AuthService } from '../api/auth.service';
     selector: 'app-side-bar',
     templateUrl: './side-bar.component.html',
     styleUrls: ['./side-bar.component.scss'],
-    imports: [CommonModule, RouterModule]
+    imports: [RouterModule]
 })
 export class SideBarComponent {
   constructor(private authService: AuthService, private router: Router) {}

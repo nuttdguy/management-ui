@@ -13,33 +13,31 @@
     <tbody class="table-body">
 
 
-      <ng-container *ngFor="let dish of (dishes$ | async)">
-
+      @for (dish of (dishes$ | async); track dish) {
         <tr class="table-body-row">
           <td class="table-body-data w-3/12 h-full  ">
             <div class="bg-contain">
               <img class="table-img"
-                   [src]="dish?.photo?.photoUrl || 'https://via.placeholder.com/150'"
-                   [alt]="dish?.name" />
-            </div>
-          </td>
-          <td class="table-body-data w-2/12 format-data">
-            {{dish.name}}
-          </td>
-          <td class="table-body-data w-4/12">
-            {{dish.description}}
-          </td>
-          <td class="table-body-data w-2/12">
-            {{dish.price}}
-          </td>
-          <td class="table-body-data w-1/12 ">
-            <a routerLink="/dashboard/dish/delete" class="btn-delete">
-              Remove Item
-            </a>
-          </td>
-        </tr>
-
-      </ng-container>
-    </tbody>
-  </table>
-</section>
+                [src]="dish?.photo?.photoUrl || 'https://via.placeholder.com/150'"
+                [alt]="dish?.name" />
+              </div>
+            </td>
+            <td class="table-body-data w-2/12 format-data">
+              {{dish.name}}
+            </td>
+            <td class="table-body-data w-4/12">
+              {{dish.description}}
+            </td>
+            <td class="table-body-data w-2/12">
+              {{dish.price}}
+            </td>
+            <td class="table-body-data w-1/12 ">
+              <a routerLink="/dashboard/dish/delete" class="btn-delete">
+                Remove Item
+              </a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>

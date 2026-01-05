@@ -14,11 +14,10 @@ import { RegisterValidators } from '../../validators/register.validators';
 import { InputComponent } from '../../shared/input/input.component';
 
 @Component({
-  selector: 'app-register',
-  templateUrl: './register.component.html',
-  styleUrls: ['./register.component.scss'],
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, InputComponent],
+    selector: 'app-register',
+    templateUrl: './register.component.html',
+    styleUrls: ['./register.component.scss'],
+    imports: [CommonModule, ReactiveFormsModule, InputComponent]
 })
 export class RegisterComponent implements OnInit, OnDestroy {
   userName!: FormControl;

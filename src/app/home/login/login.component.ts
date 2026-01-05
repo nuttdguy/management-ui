@@ -9,11 +9,10 @@ import { AuthService } from '../../api/auth.service';
 import { InputComponent } from '../../shared/input/input.component';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss'],
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, InputComponent],
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.scss'],
+    imports: [CommonModule, ReactiveFormsModule, InputComponent]
 })
 export class LoginComponent implements OnInit, OnDestroy {
   @Input() isHidden = false;

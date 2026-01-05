@@ -5,9 +5,10 @@ import { Restaurant } from 'src/app/models/restaurant';
 import { RestaurantService } from '../restaurant.service';
 
 @Component({
-  selector: 'app-restaurants',
-  templateUrl: './restaurants.component.html',
-  styleUrls: ['./restaurants.component.scss'],
+    selector: 'app-restaurants',
+    templateUrl: './restaurants.component.html',
+    styleUrls: ['./restaurants.component.scss'],
+    standalone: false
 })
 export class RestaurantsComponent implements OnInit {
   restaurants$: Observable<Restaurant[]> | undefined;

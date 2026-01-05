@@ -7,11 +7,10 @@ import { SideBarComponent } from './side-bar/side-bar.component';
 import { TopBarComponent } from './top-bar/top-bar.component';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: 'app.component.html',
-  styleUrls: ['app.component.scss'],
-  standalone: true,
-  imports: [CommonModule, RouterOutlet, SideBarComponent, TopBarComponent],
+    selector: 'app-root',
+    templateUrl: 'app.component.html',
+    styleUrls: ['app.component.scss'],
+    imports: [CommonModule, RouterOutlet, SideBarComponent, TopBarComponent]
 })
 export class AppComponent implements OnInit {
   isMenuOpen = signal(true);

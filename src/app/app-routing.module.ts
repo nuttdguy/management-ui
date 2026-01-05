@@ -1,5 +1,4 @@
-import { Component, NgModule } from '@angular/core';
-import { RouterModule, Routes, UrlSerializer } from '@angular/router';
+import { Routes, UrlSerializer } from '@angular/router';
 import { AddDishComponent } from './dish/add-dish/add-dish.component';
 import { AddRestaurantComponent } from './restaurant/add-restaurant/add-restaurant.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
@@ -12,11 +11,11 @@ import { RestaurantsComponent } from './restaurant/restaurants/restaurants.compo
 import { AuthGuard } from './guards/auth.guard';
 import { LoginGuard } from './guards/login.guard';
 
-const routes: Routes = [
+export const APP_ROUTES: Routes = [
   { path: '', component: HomeComponent, canActivate: [LoginGuard] },
   {
     path: 'dashboard',
-    canActivate: [AuthGuard], // Add guard here
+    canActivate: [AuthGuard],
     children: [
       { path: '', component: DashboardComponent },
       { path: 'restaurants', component: RestaurantsComponent },
@@ -30,21 +29,15 @@ const routes: Routes = [
   { path: '**', component: NotFoundComponent },
 ];
 
-@NgModule({
-  imports: [
-    RouterModule.forRoot(routes, {
-      enableTracing: false,
-      useHash: false,
-      scrollPositionRestoration: 'enabled',
-      paramsInheritanceStrategy: 'always',
-      relativeLinkResolution: 'corrected',
-      malformedUriErrorHandler: (
-        error: URIError,
-        urlSerializer: UrlSerializer,
-        url: string
-      ) => urlSerializer.parse('/not-found'),
-    }),
-  ],
-  exports: [RouterModule],
-})
-export class AppRoutingModule {}
+export const APP_ROUTE_CONFIG = {
+  enableTracing: false,
+  useHash: false,
+  scrollPositionRestoration: 'enabled' as const,
+  paramsInheritanceStrategy: 'always' as const,
+  relativeLinkResolution: 'corrected' as const,
+  malformedUriErrorHandler: (
+    error: URIError,
+    urlSerializer: UrlSerializer,
+    url: string
+  ) => urlSerializer.parse('/not-found'),
+};

@@ -1,10 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { Component, Input, OnInit, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-input',
   templateUrl: './input.component.html',
   styleUrls: ['./input.component.scss'],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
 })
 export class InputComponent implements OnInit {
   @Input() control: FormControl = new FormControl();
@@ -13,19 +16,19 @@ export class InputComponent implements OnInit {
   @Input() format = '';
   @Input() showPasswordToggle = false;
   
-  showPassword = false;
+  showPassword = signal(false);
 
   constructor() {}
 
   ngOnInit(): void {}
   
   togglePasswordVisibility(): void {
-    this.showPassword = !this.showPassword;
+    this.showPassword.update(value => !value);
   }
   
   getInputType(): string {
     if (this.type === 'password' && this.showPasswordToggle) {
-      return this.showPassword ? 'text' : 'password';
+      return this.showPassword() ? 'text' : 'password';
     }
     return this.type;
   }

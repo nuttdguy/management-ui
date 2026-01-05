@@ -1,5 +1,6 @@
-import { HttpResponse } from '@angular/common/http';
 import { Component, EventEmitter, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
 import { AuthService } from '../api/auth.service';
 
@@ -7,6 +8,8 @@ import { AuthService } from '../api/auth.service';
   selector: 'app-side-bar',
   templateUrl: './side-bar.component.html',
   styleUrls: ['./side-bar.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterModule],
 })
 export class SideBarComponent {
   constructor(private authService: AuthService, private router: Router) {}
@@ -23,7 +26,7 @@ export class SideBarComponent {
       },
       error: (err) => {
         console.log(err);
-        // Clear local storage even if API call fails
+        // Clear cookies even if API call fails
         this.authService.clear();
         this.logoutEmitter.emit(true);
         this.router.navigate(['/']);

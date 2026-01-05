@@ -1,19 +1,24 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import {
   FormControl,
   FormGroup,
   Validators,
+  ReactiveFormsModule,
 } from '@angular/forms';
 import { Router, NavigationStart } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { AuthService } from '../../api/auth.service';
 import { RegisterValidators } from '../../validators/register.validators';
+import { InputComponent } from '../../shared/input/input.component';
 
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss'],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, InputComponent],
 })
 export class RegisterComponent implements OnInit, OnDestroy {
   userName!: FormControl;
@@ -22,7 +27,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
   password!: FormControl;
   confirmPassword!: FormControl;
   registerForm!: FormGroup;
-  message: string = '';
+  message = signal('');
   private destroy$ = new Subject<void>();
 
   constructor(private authService: AuthService, private router: Router) {
@@ -47,7 +52,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
 
   resetForm(): void {
     this.registerForm.reset();
-    this.message = '';
+    this.message.set('');
   }
 
   createFormControls() {
@@ -99,9 +104,9 @@ export class RegisterComponent implements OnInit, OnDestroy {
   }
 
   displayMessage(data: any) {
-    this.message = data.message;
+    this.message.set(data.message);
     setTimeout(() => {
-      this.message = '';
+      this.message.set('');
     }, 10000);
   }
 }

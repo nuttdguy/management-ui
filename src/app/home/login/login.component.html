@@ -2,7 +2,7 @@
       [formGroup]="loginForm"
       (ngSubmit)="login()">
 
-        <p class="text-red-400 py-1">{{message}}</p>
+        <p class="text-red-400 py-1">{{message()}}</p>
         <app-input class="input-wrap" [control]="userName" placeholder="Email / Username"></app-input>
         <app-input class="input-wrap" [control]="password" [type]="'password'" [showPasswordToggle]="true" placeholder="Password"></app-input>
 
@@ -18,7 +18,7 @@
       [formGroup]="forgotForm"
       (ngSubmit)="forgot()">
 
-        <p class="text-red-400 py-1">{{message}}</p>
+        <p class="text-red-400 py-1">{{message()}}</p>
         <app-input class="input-wrap" [control]="userName" placeholder="Email / UserName"></app-input>
 
         <button [ngClass]="forgotForm.invalid ? 'btn-default' : 'btn-default btn-effect'"

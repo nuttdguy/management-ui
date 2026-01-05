@@ -1,19 +1,23 @@
-import { Component, Input, OnInit, OnDestroy } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, Input, OnInit, OnDestroy, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
 import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { Router, NavigationStart } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { AuthService } from '../../api/auth.service';
+import { InputComponent } from '../../shared/input/input.component';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, InputComponent],
 })
 export class LoginComponent implements OnInit, OnDestroy {
   @Input() isHidden = false;
-  message: string = '';
+  message = signal('');
   private destroy$ = new Subject<void>();
 
   userName = new FormControl('', [Validators.required, Validators.email]);
@@ -48,7 +52,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   resetForms(): void {
     this.loginForm.reset();
     this.forgotForm.reset();
-    this.message = '';
+    this.message.set('');
   }
 
   switchView() {
@@ -58,7 +62,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   login() {
     this.authService.login(this.loginForm).subscribe({
       next: (res: HttpResponse<any>) => {
-        this.authService.setAuthHeaderToCookiesStorage(res.headers);
+        this.authService.setAuthHeaderToLocalStorage(res.headers);
         this.router.navigate(['dashboard']);
       },
       error: (err: HttpErrorResponse) => {
@@ -87,9 +91,9 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   displayMessage(data: any) {
-    this.message = data?.message;
+    this.message.set(data?.message);
     setTimeout(() => {
-      this.message = '';
+      this.message.set('');
     }, 5000);
   }
-}
+}}

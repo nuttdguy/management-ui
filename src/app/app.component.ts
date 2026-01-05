@@ -1,16 +1,21 @@
-import { Component, OnInit } from '@angular/core';
-import { Router, NavigationEnd } from '@angular/router';
+import { Component, OnInit, signal } from '@angular/core';
+import { Router, NavigationEnd, RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { AuthService } from './api/auth.service';
+import { SideBarComponent } from './side-bar/side-bar.component';
+import { TopBarComponent } from './top-bar/top-bar.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
+  standalone: true,
+  imports: [CommonModule, RouterOutlet, SideBarComponent, TopBarComponent],
 })
 export class AppComponent implements OnInit {
-  isMenuOpen = true;  // Changed from false to true - sidebar visible by default
-  isLoggedIn = false;
+  isMenuOpen = signal(true);
+  isLoggedIn = signal(false);
 
   constructor(
     private authService: AuthService,
@@ -31,15 +36,15 @@ export class AppComponent implements OnInit {
   
   checkAuthStatus(): void {
     const token = this.authService.getAuthToken();
-    this.isLoggedIn = !!token;
+    this.isLoggedIn.set(!!token);
   }
 
   showMenu(): void {
-    this.isMenuOpen = !this.isMenuOpen;
+    this.isMenuOpen.update(value => !value);
   }
 
   logOut(isLoggedOut: boolean): void {
-    this.isMenuOpen = false;
-    this.isLoggedIn = !isLoggedOut;
+    this.isMenuOpen.set(false);
+    this.isLoggedIn.set(!isLoggedOut);
   }
 }

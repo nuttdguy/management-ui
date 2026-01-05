@@ -2,9 +2,7 @@
   <input [formControl]="control"
     [type]="getInputType()"
     class="input input-effect"
-    [placeholder]="placeholder"
-    [mask]="format"
-    [dropSpecialCharacters]="false" />
+    [placeholder]="placeholder" />
 
     @if (showPasswordToggle && type === 'password') {
       <button

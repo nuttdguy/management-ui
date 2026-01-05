@@ -8,14 +8,14 @@ import { EditRestaurantComponent } from './restaurant/edit-restaurant/edit-resta
 import { HomeComponent } from './home/home.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { RestaurantsComponent } from './restaurant/restaurants/restaurants.component';
-import { AuthGuard } from './guards/auth.guard';
-import { LoginGuard } from './guards/login.guard';
+import { authGuard } from './guards/auth.guard';
+import { loginGuard } from './guards/login.guard';
 
 export const APP_ROUTES: Routes = [
-  { path: '', component: HomeComponent, canActivate: [LoginGuard] },
+  { path: '', component: HomeComponent, canActivate: [loginGuard] },
   {
     path: 'dashboard',
-    canActivate: [AuthGuard],
+    canActivate: [authGuard],
     children: [
       { path: '', component: DashboardComponent },
       { path: 'restaurants', component: RestaurantsComponent },

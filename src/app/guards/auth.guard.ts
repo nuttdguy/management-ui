@@ -1,31 +1,19 @@
-import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
-import { Observable } from 'rxjs';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from '../api/auth.service';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class AuthGuard  {
-  constructor(private authService: AuthService, private router: Router) {}
+export const authGuard = () => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+  
+  const token = authService.getAuthToken();
 
-  canActivate(
-    route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot
-  ):
-    | Observable<boolean | UrlTree>
-    | Promise<boolean | UrlTree>
-    | boolean
-    | UrlTree {
-    const token = this.authService.getAuthToken();
-
-    if (token) {
-      // User is authenticated
-      return true;
-    }
-
-    // User is not authenticated, redirect to login
-    console.log('User not authenticated, redirecting to login...');
-    return this.router.createUrlTree(['/']);
+  if (token) {
+    // User is authenticated
+    return true;
   }
-}
+
+  // User is not authenticated, redirect to login
+  console.log('User not authenticated, redirecting to login...');
+  return router.createUrlTree(['/']);
+};

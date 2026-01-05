@@ -1,4 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Address } from 'src/app/models/address';
 import { Restaurant } from 'src/app/models/restaurant';
@@ -8,7 +10,8 @@ import { RestaurantService } from '../restaurant.service';
     selector: 'app-restaurants',
     templateUrl: './restaurants.component.html',
     styleUrls: ['./restaurants.component.scss'],
-    standalone: false
+    standalone: true,
+    imports: [CommonModule, RouterModule]
 })
 export class RestaurantsComponent implements OnInit {
   restaurants$: Observable<Restaurant[]> | undefined;

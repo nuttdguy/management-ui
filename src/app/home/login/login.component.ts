@@ -12,6 +12,7 @@ import { InputComponent } from '../../shared/input/input.component';
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.scss'],
+    standalone: true,
     imports: [CommonModule, ReactiveFormsModule, InputComponent]
 })
 export class LoginComponent implements OnInit, OnDestroy {
@@ -61,7 +62,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   login() {
     this.authService.login(this.loginForm).subscribe({
       next: (res: HttpResponse<any>) => {
-        this.authService.setAuthHeaderToLocalStorage(res.headers);
+        this.authService.setAuthHeaderToCookiesStorage(res.headers);
         this.router.navigate(['dashboard']);
       },
       error: (err: HttpErrorResponse) => {
@@ -95,4 +96,4 @@ export class LoginComponent implements OnInit, OnDestroy {
       this.message.set('');
     }, 5000);
   }
-}}
+}

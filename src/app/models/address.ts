@@ -1,8 +1,10 @@
 export interface Address {
-  address1: string;
-  address2: string;
-  city: number;
-  state: number;
-  zip: string;
-  country: number;
+  street?: string;
+  address1?: string;
+  address2?: string;
+  city: string;
+  state: string;
+  zipCode?: string;
+  zip?: string;
+  country?: string;
 }

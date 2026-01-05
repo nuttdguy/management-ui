@@ -4,23 +4,45 @@
 
 <ng-template #hiddenMenu></ng-template>
 
-<input type="button"
-       [ngClass]="{
+<button [ngClass]="{
          'min-sidebar-btn': !isMenuOpen,
          'extend-sidebar-btn': isMenuOpen
        }"
        *ngIf="isLoggedIn; else hiddenMenu"
-       (click)="showMenu()" />
+       (click)="showMenu()"
+       class="sidebar-toggle-btn">
+  <!-- Chevron Right (when sidebar is hidden/contracted) -->
+  <svg *ngIf="!isMenuOpen" 
+       class="chevron-icon" 
+       xmlns="http://www.w3.org/2000/svg" 
+       fill="none" 
+       viewBox="0 0 24 24" 
+       strokeWidth="2" 
+       stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+  </svg>
+  <!-- Chevron Left (when sidebar is expanded) -->
+  <svg *ngIf="isMenuOpen" 
+       class="chevron-icon" 
+       xmlns="http://www.w3.org/2000/svg" 
+       fill="none" 
+       viewBox="0 0 24 24" 
+       strokeWidth="2" 
+       stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+  </svg>
+</button>
 
-<app-side-bar [ngClass]="{
+<app-side-bar *ngIf="isLoggedIn"
+  [ngClass]="{
     'hide-sidebar': !isMenuOpen,
     'extend-sidebar': isMenuOpen
   }"
   (logoutEmitter)="logOut($event)"></app-side-bar>
 
 <section [ngClass]="{
-    'content-full': !isMenuOpen,
-    'content-reduce': isMenuOpen
+    'content-full': !isLoggedIn || !isMenuOpen,
+    'content-reduce': isLoggedIn && isMenuOpen
   }">
   <router-outlet></router-outlet>
 </section>

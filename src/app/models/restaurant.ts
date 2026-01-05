@@ -1,11 +1,14 @@
 import { Photo } from './photo';
+import { Address } from './address';
 
 export interface Restaurant {
-  id: number;
+  id?: string | number;
   name: string;
-  url: string;
+  description?: string;
+  email?: string;
+  url?: string;
   phone: string;
-  address: {};
+  address: Address;
   photos: Photo[];
-  user: {};
+  user?: any;
 }

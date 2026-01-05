@@ -1,14 +1,21 @@
-import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { AuthService } from 'src/app/api/auth.service';
-import { RegisterValidators } from 'src/app/validators/register.validators';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
+import { Router, NavigationStart } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { AuthService } from '../../api/auth.service';
+import { RegisterValidators } from '../../validators/register.validators';
 
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss'],
 })
-export class RegisterComponent implements OnInit {
+export class RegisterComponent implements OnInit, OnDestroy {
   userName!: FormControl;
   firstName!: FormControl;
   lastName!: FormControl;
@@ -16,12 +23,31 @@ export class RegisterComponent implements OnInit {
   confirmPassword!: FormControl;
   registerForm!: FormGroup;
   message: string = '';
+  private destroy$ = new Subject<void>();
 
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private router: Router) {
+    this.router.events
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          this.resetForm();
+        }
+      });
+  }
 
   ngOnInit(): void {
     this.createFormControls();
     this.createFormGroup();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  resetForm(): void {
+    this.registerForm.reset();
+    this.message = '';
   }
 
   createFormControls() {
@@ -60,7 +86,6 @@ export class RegisterComponent implements OnInit {
     );
   }
 
-  // userModel: FormGroup =
   register() {
     this.authService.register(this.registerForm).subscribe({
       next: (res) => {

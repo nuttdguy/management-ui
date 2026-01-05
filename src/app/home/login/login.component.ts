@@ -1,27 +1,23 @@
-import {
-  HttpContext,
-  HttpErrorResponse,
-  HttpResponse,
-} from '@angular/common/http';
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { delay } from 'rxjs';
-import { AuthService } from 'src/app/api/auth.service';
+import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
+import { Router, NavigationStart } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { AuthService } from '../../api/auth.service';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit, OnDestroy {
   @Input() isHidden = false;
   message: string = '';
+  private destroy$ = new Subject<void>();
 
   userName = new FormControl('', [Validators.required, Validators.email]);
   password = new FormControl('', [Validators.required]);
-
-  constructor(private authService: AuthService, private router: Router) {}
 
   loginForm = new FormGroup({
     userName: this.userName,
@@ -32,10 +28,37 @@ export class LoginComponent {
     userName: this.userName,
   });
 
+  constructor(private authService: AuthService, private router: Router) {
+    this.router.events
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          this.resetForms();
+        }
+      });
+  }
+
+  ngOnInit(): void {}
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  resetForms(): void {
+    this.loginForm.reset();
+    this.forgotForm.reset();
+    this.message = '';
+  }
+
+  switchView() {
+    this.isHidden = !this.isHidden;
+  }
+
   login() {
     this.authService.login(this.loginForm).subscribe({
       next: (res: HttpResponse<any>) => {
-        this.authService.setAuthHeaderToLocalStorage(res.headers);
+        this.authService.setAuthHeaderToCookiesStorage(res.headers);
         this.router.navigate(['dashboard']);
       },
       error: (err: HttpErrorResponse) => {
@@ -61,11 +84,6 @@ export class LoginComponent {
         this.forgotForm.reset();
       },
     });
-  }
-
-  switchView() {
-    this.isHidden = !this.isHidden;
-    console.log(this.isHidden);
   }
 
   displayMessage(data: any) {

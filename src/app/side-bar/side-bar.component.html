@@ -10,14 +10,14 @@
 
     <li class="sidebar-menu-li"
         routerLinkActive="sidebar-menu-active"
-        routerLink="dashboard">
+        [routerLink]="'/dashboard'">
 
-      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5}
+      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
            stroke="currentColor"
            className="w-6 h-6">
         <path strokeLinecap="round" strokeLinejoin="round"
               d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
-      </svg>
+        </svg>
 
       <a class="sidebar-menu-label">overview</a>
     </li>
@@ -26,11 +26,11 @@
         routerLinkActive="sidebar-menu-active"
         routerLink="/dashboard/restaurants">
 
-      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5}
+      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
            stroke="currentColor"
            className="w-6 h-6">
         <path strokeLinecap="round" strokeLinejoin="round"
-              d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+              d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 3h18M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
       </svg>
 
       <a class="sidebar-menu-label">restaurants</a>
@@ -40,7 +40,7 @@
         routerLinkActive="sidebar-menu-active"
         routerLink="/dashboard/dishes">
 
-      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5}
+      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
            stroke="currentColor"
            className="w-6 h-6">
         <path strokeLinecap="round" strokeLinejoin="round"
@@ -52,13 +52,16 @@
 
     <li class="sidebar-menu-li"
         routerLinkActive="sidebar-menu-active"
-        routerLink="/dashboard/profile ">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z"
+        [routerLink]="'/dashboard/profile'">
+
+      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
+           stroke="currentColor"
+           className="w-6 h-6">
+        <path strokeLinecap="round" strokeLinejoin="round"
+              d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21c-4.211 0-7.834-2.355-9.749-5.75m11.963 0a8.966 8.966 0 01-7.214 3.923M12 21c4.211 0 7.834-2.355 9.749-5.75M9.75 9a3 3 0 106 0 3 3 0 00-6 0zm12 0a9 9 0 11-18 0 9 9 0 0118 0z"
               stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M6 21V19C6 17.9391 6.42143 16.9217 7.17157 16.1716C7.92172 15.4214 8.93913 15 10 15H14C15.0609 15 16.0783 15.4214 16.8284 16.1716C17.5786 16.9217 18 17.9391 18 19V21"
-              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
+        </svg>
+
       <a class="sidebar-menu-label">profile</a>
     </li>
 
@@ -70,11 +73,10 @@
     <!-- MENU FOOTER ITEM -->
     <div class="sidebar-menu-footer-item">
       <li class="sidebar-menu-li">
-        <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5}
-             stroke="currentColor" className="w-6 h-6">
+        <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
+             stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round"
-                d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 001.591-.073 9.861 9.861 0 01-.975-3.868A5.368 5.368 0 0012.25 15a.75.75 0 00-.75.75v.007c0 .041.01.082.028.121a4.5 4.5 0 01-7.753 3.752A5.373 5.373 0 002.25 15a.75.75 0 00-.75.75v.007c0 .882.292 1.729.821 2.406m-3.738-3.6h16.5m0 0a3 3 0 00-3-3H3.75a3 3 0 00-3 3m15.75 0a2.25 2.25 0 00-1.5-2.049m0 0c-.5-.45-1.645-.75-2.25-.75a2.25 2.25 0 00-2.25 2.25m15.75 0c1.804 0 2.948-.504 3.745-1.188" />
         </svg>
 
         <label class="sidebar-menu-label" (click)="logout()">Logout</label>

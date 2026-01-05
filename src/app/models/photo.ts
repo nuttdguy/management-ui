@@ -1,6 +1,6 @@
 export interface Photo {
-  id: number;
+  id?: string | number;
   name: string;
-  type: string;
+  type?: string;
   photoUrl: string;
 }

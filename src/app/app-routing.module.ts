@@ -9,12 +9,14 @@ import { EditRestaurantComponent } from './restaurant/edit-restaurant/edit-resta
 import { HomeComponent } from './home/home.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { RestaurantsComponent } from './restaurant/restaurants/restaurants.component';
+import { AuthGuard } from './guards/auth.guard';
+import { LoginGuard } from './guards/login.guard';
 
 const routes: Routes = [
-  { path: '', component: HomeComponent },
+  { path: '', component: HomeComponent, canActivate: [LoginGuard] },
   {
     path: 'dashboard',
-    // loadChildren: () => import('./dashboard/dashboard-routing.module').then(mod => mod.)
+    canActivate: [AuthGuard], // Add guard here
     children: [
       { path: '', component: DashboardComponent },
       { path: 'restaurants', component: RestaurantsComponent },

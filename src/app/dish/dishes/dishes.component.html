@@ -19,8 +19,8 @@
           <td class="table-body-data w-3/12 h-full  ">
             <div class="bg-contain">
               <img class="table-img"
-                   src={{dish.photos[0].photoUrl}}
-                   alt={{dish.name}} />
+                   [src]="dish?.photo?.photoUrl || 'https://via.placeholder.com/150'"
+                   [alt]="dish?.name" />
             </div>
           </td>
           <td class="table-body-data w-2/12 format-data">

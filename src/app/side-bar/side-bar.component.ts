@@ -16,12 +16,19 @@ export class SideBarComponent {
 
   logout() {
     this.authService.logout().subscribe({
-      next: (res) => this.authService.clear(),
-      error: (err) => console.log(err),
-      complete: () => console.log('Logout complete  ...'),
+      next: (res) => {
+        this.authService.clear();
+        this.logoutEmitter.emit(true);
+        this.router.navigate(['/']);
+      },
+      error: (err) => {
+        console.log(err);
+        // Clear local storage even if API call fails
+        this.authService.clear();
+        this.logoutEmitter.emit(true);
+        this.router.navigate(['/']);
+      },
+      complete: () => console.log('Logout complete...'),
     });
-    this.router.navigate(['']);
-
-    this.logoutEmitter.emit(true);
   }
 }

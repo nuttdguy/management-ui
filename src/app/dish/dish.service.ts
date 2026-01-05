@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, OnInit } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthService } from '../api/auth.service';
 import { Dish } from '../models/dish';
@@ -7,7 +7,7 @@ import { Dish } from '../models/dish';
 @Injectable({
   providedIn: 'root',
 })
-export class DishService implements OnInit {
+export class DishService {
   constructor(
     private httpClient: HttpClient,
     private authService: AuthService
@@ -19,9 +19,5 @@ export class DishService implements OnInit {
         authorization: 'Bearer ' + this.authService.getAuthToken(),
       },
     });
-  }
-
-  ngOnInit(): void {
-    throw new Error('Method not implemented.');
   }
 }

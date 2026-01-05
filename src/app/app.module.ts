@@ -22,6 +22,7 @@ import { AuthService } from './api/auth.service';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { RestaurantModule } from './restaurant/restaurant.module';
 import { DishModule } from './dish/dish.module';
+import { MockInterceptor } from './_mocks/mock.interceptor';
 
 @NgModule({
   declarations: [
@@ -43,7 +44,14 @@ import { DishModule } from './dish/dish.module';
     RestaurantModule,
     DishModule,
   ],
-  providers: [AuthService],
+  providers: [
+    AuthService,
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: MockInterceptor,
+      multi: true,
+    },
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

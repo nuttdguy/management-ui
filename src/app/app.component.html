@@ -1,34 +1,35 @@
 <section class="topbar-wrap">
-  <app-top-bar class="topbar-content-wrap" role="banner"></app-top-bar>
+  <div class="topbar-content-wrap">
+    @if (isLoggedIn()) {
+      <button (click)="toggleMenu()"
+              class="sidebar-toggle-btn md:hidden"
+              [attr.aria-label]="isMenuOpen() ? 'Close sidebar' : 'Open sidebar'">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    }
+    <app-top-bar role="banner"></app-top-bar>
+  </div>
 </section>
 
-@if (isLoggedIn()) {
-  <button [ngClass]="{
-           'min-sidebar-btn': !isMenuOpen(),
-           'extend-sidebar-btn': isMenuOpen()
-         }"
-      (click)="showMenu()"
-      class="sidebar-toggle-btn"
-      [attr.aria-label]="isMenuOpen() ? 'Close sidebar' : 'Open sidebar'">
-      @if (!isMenuOpen()) {
-        <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-        </svg>
-      }
-      @if (isMenuOpen()) {
-        <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-        </svg>
-      }
-  </button>
+<!-- Overlay for mobile when sidebar is open -->
+@if (isMenuOpen() && isLoggedIn()) {
+  <div class="sidebar-overlay" (click)="closeMenu()"></div>
 }
 
-<div class="flex h-full w-full flex-row">
-  @if (isLoggedIn() && isMenuOpen()) {
-    <app-side-bar class="w-full sm:w-4/5 md:w-1/5 fixed md:relative top-14 md:top-0 z-30 bg-white"></app-side-bar>
+<div class="main-container">
+  <!-- Sidebar - hidden on mobile unless menu is open, always visible on desktop -->
+  @if (isLoggedIn()) {
+    <app-side-bar 
+      [class.sidebar-open]="isMenuOpen()"
+      (onNavigate)="closeMenu()">
+    </app-side-bar>
   }
 
-  <section class="flex-1 h-full w-full overflow-hidden" [ngClass]="{'content-full': !isLoggedIn() || !isMenuOpen(), 'content-reduce': isLoggedIn() && isMenuOpen()}">
+  <!-- Main content area -->
+  <section class="content-area">
     <router-outlet></router-outlet>
   </section>
 </div>

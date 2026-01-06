@@ -8,17 +8,16 @@ import { RestaurantsComponent } from './restaurants/restaurants.component';
 import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
-  declarations: [
-    RestaurantsComponent,
-    AddRestaurantComponent,
-    EditRestaurantComponent,
-  ],
+  declarations: [],
   imports: [
     CommonModule,
     RouterModule,
     ReactiveFormsModule,
     FormsModule,
     SharedModule,
+    RestaurantsComponent,
+    AddRestaurantComponent,
+    EditRestaurantComponent,
   ],
   exports: [
     RestaurantsComponent,

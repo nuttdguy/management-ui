@@ -1,16 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'app-top-bar',
     templateUrl: './top-bar.component.html',
     styleUrls: ['./top-bar.component.scss'],
-    imports: []
+    standalone: true,
+    imports: [CommonModule]
 })
-export class TopBarComponent implements OnInit {
-  title: string = 'management-ui';
-
-  constructor() {}
-
-  ngOnInit(): void {}
+export class TopBarComponent {
+  title: string = 'Management UI';
 }

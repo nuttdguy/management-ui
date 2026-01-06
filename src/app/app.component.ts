@@ -13,7 +13,7 @@ import { TopBarComponent } from './top-bar/top-bar.component';
     imports: [CommonModule, RouterOutlet, SideBarComponent, TopBarComponent]
 })
 export class AppComponent implements OnInit {
-  isMenuOpen = signal(true);
+  isMenuOpen = signal(false);
   isLoggedIn = signal(false);
 
   constructor(
@@ -22,10 +22,8 @@ export class AppComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Check if user is authenticated on init
     this.checkAuthStatus();
     
-    // Re-check auth status on every navigation
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
@@ -38,8 +36,12 @@ export class AppComponent implements OnInit {
     this.isLoggedIn.set(!!token);
   }
 
-  showMenu(): void {
+  toggleMenu(): void {
     this.isMenuOpen.update(value => !value);
+  }
+
+  closeMenu(): void {
+    this.isMenuOpen.set(false);
   }
 
   logOut(isLoggedOut: boolean): void {

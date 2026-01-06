@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -14,23 +14,15 @@ import { RestaurantService } from '../restaurant.service';
     imports: [CommonModule, RouterModule]
 })
 export class RestaurantsComponent implements OnInit {
-  restaurants$: Observable<Restaurant[]> | undefined;
+  restaurants$!: Observable<Restaurant[]>;
 
   constructor(private restaurantService: RestaurantService) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.restaurants$ = this.restaurantService.loadRestaurants();
   }
 
-  formatAddress(address: Address | any) {
-    return (
-      address.address1 +
-      ', ' +
-      address.city +
-      ', ' +
-      address.state +
-      ', ' +
-      address.zip
-    );
+  formatAddress(address: Address | any): string {
+    return `${address.street}, ${address.city}, ${address.state} ${address.zipCode}`;
   }
 }

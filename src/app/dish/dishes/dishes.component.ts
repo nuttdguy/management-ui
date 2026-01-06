@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -13,7 +13,7 @@ import { DishService } from '../dish.service';
     imports: [CommonModule, RouterModule]
 })
 export class DishesComponent implements OnInit {
-  dishes$: Observable<Dish[]> | undefined;
+  dishes$!: Observable<Dish[]>;
 
   constructor(private dishService: DishService) {}
 

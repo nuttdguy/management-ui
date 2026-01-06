@@ -1,87 +1,71 @@
-<ul>
-
-  <!-- MENU TITLE  -->
-  <h2 class="menu-header">dashboard</h2>
-
-  <!-- MENU BODY -->
-  <div class="sidebar-menu-body">
-
-    <!-- MENU LINKS -->
-
-    <li class="sidebar-menu-li"
-        routerLinkActive="sidebar-menu-active"
-        [routerLink]="'/dashboard'">
-
-      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
-           stroke="currentColor"
-           className="w-6 h-6">
-        <path strokeLinecap="round" strokeLinejoin="round"
-              d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
-        </svg>
-
-      <a class="sidebar-menu-label">overview</a>
-    </li>
-
-    <li class="sidebar-menu-li"
-        routerLinkActive="sidebar-menu-active"
-        routerLink="/dashboard/restaurants">
-
-      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
-           stroke="currentColor"
-           className="w-6 h-6">
-        <path strokeLinecap="round" strokeLinejoin="round"
-              d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 3h18M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h2>Dashboard</h2>
+    <button type="button" class="close-btn md:hidden" (click)="onNavigate.emit()">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
       </svg>
-
-      <a class="sidebar-menu-label">restaurants</a>
-    </li>
-
-    <li class="sidebar-menu-li"
-        routerLinkActive="sidebar-menu-active"
-        routerLink="/dashboard/dishes">
-
-      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
-           stroke="currentColor"
-           className="w-6 h-6">
-        <path strokeLinecap="round" strokeLinejoin="round"
-              d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-      </svg>
-
-      <a class="sidebar-menu-label">dishes</a>
-    </li>
-
-    <li class="sidebar-menu-li"
-        routerLinkActive="sidebar-menu-active"
-        [routerLink]="'/dashboard/profile'">
-
-      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
-           stroke="currentColor"
-           className="w-6 h-6">
-        <path strokeLinecap="round" strokeLinejoin="round"
-              d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21c-4.211 0-7.834-2.355-9.749-5.75m11.963 0a8.966 8.966 0 01-7.214 3.923M12 21c4.211 0 7.834-2.355 9.749-5.75M9.75 9a3 3 0 106 0 3 3 0 00-6 0zm12 0a9 9 0 11-18 0 9 9 0 0118 0z"
-              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-
-      <a class="sidebar-menu-label">profile</a>
-    </li>
-
+    </button>
   </div>
 
-  <!-- MENU FOOTER -->
-  <div class="sidebar-menu-footer">
+  <nav class="sidebar-nav">
+    @for (item of menuItems; track item.label) {
+      <div class="nav-item-group">
+        <button 
+          type="button"
+          class="nav-item"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          (click)="navigate(item.route)"
+          [class.has-children]="item.children && item.children.length > 0">
+          
+          <!-- Icon -->
+          <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" 
+                  [attr.d]="getIcon(item.icon)" />
+          </svg>
+          
+          <!-- Label -->
+          <span class="nav-label">{{ item.label }}</span>
+          
+          <!-- Expand icon for items with children -->
+          @if (item.children && item.children.length > 0) {
+            <svg class="expand-icon" 
+                 [class.expanded]="expandedItems()[item.label]"
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          }
+        </button>
+        
+        <!-- Expanded children items -->
+        @if (item.children && expandedItems()[item.label]) {
+          <div class="nav-children">
+            @for (child of item.children; track child.label) {
+              <button 
+                type="button"
+                class="nav-child-item"
+                [routerLink]="child.route"
+                routerLinkActive="active"
+                (click)="navigate(child.route)">
+                {{ child.label }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+  </nav>
 
-    <!-- MENU FOOTER ITEM -->
-    <div class="sidebar-menu-footer-item">
-      <li class="sidebar-menu-li">
-        <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
-             stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round"
-                d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 001.591-.073 9.861 9.861 0 01-.975-3.868A5.368 5.368 0 0012.25 15a.75.75 0 00-.75.75v.007c0 .041.01.082.028.121a4.5 4.5 0 01-7.753 3.752A5.373 5.373 0 002.25 15a.75.75 0 00-.75.75v.007c0 .882.292 1.729.821 2.406m-3.738-3.6h16.5m0 0a3 3 0 00-3-3H3.75a3 3 0 00-3 3m15.75 0a2.25 2.25 0 00-1.5-2.049m0 0c-.5-.45-1.645-.75-2.25-.75a2.25 2.25 0 00-2.25 2.25m15.75 0c1.804 0 2.948-.504 3.745-1.188" />
-        </svg>
-
-        <label class="sidebar-menu-label" (click)="logout()">Logout</label>
-      </li>
-    </div>
+  <!-- Logout button -->
+  <div class="sidebar-footer">
+    <button type="button" class="logout-btn" (click)="logout()">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+      </svg>
+      <span>Logout</span>
+    </button>
   </div>
-
-</ul>
+</aside>

@@ -66,8 +66,10 @@ export class LoginComponent implements OnInit, OnDestroy {
         this.router.navigate(['dashboard']);
       },
       error: (err: HttpErrorResponse) => {
+        // Show the error message from the response body or status text
+        const message = err.status === 401 ? 'Invalid email or password' : err.statusText || 'An error occurred';
         this.displayMessage({
-          message: err.statusText,
+          message: message,
         });
       },
       complete: () => {

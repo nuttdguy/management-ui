@@ -1,14 +1,15 @@
 /* You can add global styles to this file, and also import other style files */
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@use "tailwindcss/base";
+@use "tailwindcss/components";
+@use "tailwindcss/utilities";
 
 html,
 body {
   height: 100%;
   width: 100%;
-  overflow-y: hidden;
+  overflow-y: auto;
 }
+
 body {
   margin: 0;
 }
@@ -33,4 +34,23 @@ h6 {
 
 .main-container {
   @apply flex h-full w-full flex-col overflow-auto;
+}
+
+/* Responsive utilities */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1025px) {
+  body {
+    font-size: 16px;
+  }
 }

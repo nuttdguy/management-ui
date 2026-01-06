@@ -1,70 +1,121 @@
-<section class="pl-6 pr-6 h-full w-full overflow-auto">
+<section class="px-3 h-full w-full overflow-auto">
 
   <!-- PAGE TITLE -->
-  <h2 class="table-title"> restaurants</h2>
+  <h2 class="table-title px-2 md:px-0">restaurants</h2>
 
-  <!-- TABLE -->
-  <table class="table-main">
+  <!-- MOBILE CARD VIEW -->
+  <div class="md:hidden space-y-4">
+    @for (restaurant of ( restaurants$ | async ); track restaurant.id) {
+      <div class="restaurant-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow">
+        
+        <!-- Card Image -->
+        <div class="restaurant-card-image relative">
+          <img [src]="restaurant.photos[0].photoUrl"
+               [alt]="restaurant.photos[0].name"
+               class="w-full h-48 object-cover" />
+          <div class="restaurant-badge">
+            Popular Gift
+          </div>
+        </div>
+
+        <!-- Card Header -->
+        <div class="restaurant-card-header">
+          <h3 class="restaurant-card-title">{{restaurant.name}}</h3>
+          <p class="restaurant-card-location">{{restaurant.address.street}}, {{restaurant.address.city}}, {{restaurant.address.state}}</p>
+        </div>
+
+        <!-- Card Body -->
+        <div class="restaurant-card-body">
+          <!-- Rating -->
+          <div class="restaurant-card-rating">
+            <span class="restaurant-card-rating-stars">★★★★★</span>
+            <span class="restaurant-card-rating-count">4.5 (2,983)</span>
+          </div>
+
+          <!-- Distance -->
+          <div class="restaurant-card-distance">
+            📍 42.5 mi away
+          </div>
+
+          <!-- Price Section -->
+          <div class="mt-3">
+            <div class="restaurant-card-price">$13,000</div>
+            <div class="restaurant-card-discount">-64%</div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="restaurant-card-actions">
+            <button class="btn-view"
+                    [routerLink]="['/dashboard/restaurants/edit', restaurant.id]">
+              View Details
+            </button>
+            <button class="btn-like" title="Save to favorites">
+              ♡
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- DESKTOP TABLE VIEW -->
+  <table class="table-main hidden md:table">
 
     <!-- TABLE HEAD -->
     <thead class="w-full underline">
       <tr tabindex="0" class="tr-head">
-        <th class="tr-head-title w-1/12">id</th>
-        <th class="tr-head-title w-3/12">restaurant</th>
-        <th class="tr-head-title w-4/12">address</th>
-        <th class="tr-head-title w-1/12">phone</th>
-        <th class="tr-head-title w-1/12 justify-center flex">revenue</th>
-        <th class="tr-head-title w-2/12 justify-center flex">actions</th>
+        <th class="tr-head-title w-2/12 md:w-1/12">id</th>
+        <th class="tr-head-title w-5/12 md:w-3/12">restaurant</th>
+        <th class="tr-head-title w-5/12 md:w-4/12">address</th>
+        <th class="tr-head-title w-3/12 md:w-1/12">phone</th>
+        <th class="tr-head-title w-0 md:w-1/12">revenue</th>
+        <th class="tr-head-title w-2/12 text-center">actions</th>
       </tr>
     </thead>
 
-    <!-- TABLE BODY  -->
+    <!-- TABLE BODY -->
     <tbody class="w-full">
-      @for (restaurant of ( restaurants$ | async ); track restaurant) {
-        <!-- TABLE ROWs -->
+      @for (restaurant of ( restaurants$ | async ); track restaurant.id) {
         <tr class="tr-body">
-          <td class="td-body-data w-1/12">
+          <td class="td-body-data w-2/12 md:w-1/12">
             <input type="checkbox" class="td-checkbox" />
           </td>
-          <td class="td-body-data w-3/12">
+          <td class="td-body-data w-5/12 md:w-3/12">
             <div class="td-image-wrap">
-              <img class="w-4/12 rounded-tl-lg rounded-br-lg shadow-md"
-                [src]="restaurant.photos[0].photoUrl"
-                [alt]="restaurant.photos[0].name" />
-                <div class="w-8/12 pl-4">
-                  {{restaurant.name}}
-                </div>
+              <img [src]="restaurant.photos[0].photoUrl"
+                   [alt]="restaurant.photos[0].name"
+                   class="rounded-lg shadow-md" />
+              <div class="flex-grow">
+                <div class="font-semibold text-sm">{{restaurant.name}}</div>
+                <div class="text-xs text-gray-600">★★★★★ 4.5</div>
               </div>
-            </td>
-            <td class="td-body-data w-4/12 ">
-              {{ formatAddress(restaurant.address) }}
-            </td>
-            <td class="td-body-data w-1/12">
-              {{restaurant.phone}}
-            </td>
-            <td class="td-body-data w-1/12 td-body-align-center">
-              $13,000
-            </td>
-            <td class="td-body-data w-2/12 td-body-align-center">
-              <button class="btn-edit btn-effect"
-                [routerLink]="['/dashboard/restaurants/edit', restaurant.id]">
-                <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                  strokeWidth="1.5"
-                  stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round"
-                    d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
-                  </svg>
-                </button>
-                <button class="btn-delete btn-effect"
-                  [routerLink]="['/dashboard/restaurants/delete', restaurant.id]">
-                  <img src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg5.svg"
-                    alt="delete">
-                  </button>
-                </td>
-                <!-- <pre> {{restaurant | json }} </pre> -->
-              </tr>
-              <ng-content></ng-content>
-            }
-          </tbody>
-        </table>
-      </section>
+            </div>
+          </td>
+          <td class="td-body-data w-5/12 md:w-4/12 text-sm">
+            {{ formatAddress(restaurant.address) }}
+          </td>
+          <td class="td-body-data w-3/12 md:w-1/12 text-sm">
+            {{restaurant.phone}}
+          </td>
+          <td class="td-body-data hidden md:table-cell md:w-1/12 font-semibold text-green-600">
+            $13,000
+          </td>
+          <td class="td-body-data md:w-1/12 td-body-align-center">
+            <div class="flex gap-2 justify-center">
+              <button class="btn-edit"
+                      [routerLink]="['/dashboard/restaurants/edit', restaurant.id]"
+                      title="Edit">
+                ✏️
+              </button>
+              <button class="btn-delete"
+                      [routerLink]="['/dashboard/restaurants/delete', restaurant.id]"
+                      title="Delete">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

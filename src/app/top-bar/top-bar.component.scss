@@ -1,0 +1,13 @@
+.topbar-wrap {
+  @apply sticky top-0 left-0 z-50 bg-indigo-700 h-14 px-3;
+  @apply md:h-16 md:px-4;
+}
+
+h3 {
+  @apply text-lg;
+  @apply md:text-2xl;
+}
+
+.topbar-content-wrap {
+  @apply flex h-full items-center;
+}

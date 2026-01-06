@@ -1,7 +1,12 @@
 .input {
-  @apply mt-4 mb-2 w-full border-collapse border-b-2 border-solid border-black bg-transparent py-2 text-xl text-black placeholder-black placeholder-opacity-30;
+  @apply mt-3 mb-2 w-full border-collapse border-b-2 border-solid border-black bg-transparent py-2 text-base text-black placeholder-black placeholder-opacity-30;
+  @apply md:mt-4 md:text-lg;
 }
 
 .input-effect {
   @apply focus-visible:border-[rgba(109,24,255,0.82)] focus-visible:outline-none;
+}
+
+.error-message {
+  @apply text-red-400 py-1 text-xs md:text-sm;
 }

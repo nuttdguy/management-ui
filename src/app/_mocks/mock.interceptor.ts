@@ -18,8 +18,17 @@ export class MockInterceptor implements HttpInterceptor {
 
     // Login endpoint
     if (req.url.includes('auth/login')) {
-      const userName = req.headers.get('userName');
-      const password = req.headers.get('password');
+      // Try to get credentials from headers first (AuthService sends them here)
+      let userName = req.headers.get('userName');
+      let password = req.headers.get('password');
+      
+      // Fallback to body if not in headers
+      if (!userName && !password && req.body) {
+        userName = req.body.userName;
+        password = req.body.password;
+      }
+
+      console.log('Login attempt:', { userName, mockUser: MOCK_USER.userName });
 
       if (userName === MOCK_USER.userName && password === MOCK_USER.password) {
         const response = new HttpResponse({

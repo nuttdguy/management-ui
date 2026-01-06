@@ -1,0 +1,92 @@
+.table-main {
+  @apply w-full border-collapse;
+}
+
+.table-title {
+  @apply px-2 py-3 text-sm font-semibold;
+  @apply sm:text-base;
+  @apply md:px-0 md:py-4 md:text-lg;
+  @apply lg:text-2xl;
+}
+
+/* Tablet & Desktop */
+.tr-head {
+  @apply h-auto py-2;
+  @apply md:py-3 md:h-16;
+}
+
+.tr-head-title {
+  @apply px-2 py-2 text-xs font-medium;
+  @apply md:px-4 md:py-3 md:text-sm;
+}
+
+.tr-body {
+  @apply h-auto py-2 block;
+  @apply md:table-row md:py-3 md:h-20;
+}
+
+.td-body-data {
+  @apply px-2 py-2 text-xs;
+  @apply md:table-cell md:px-4 md:py-3 md:text-sm;
+}
+
+.td-body-data[data-label]::before {
+  @apply font-bold text-gray-600 block text-xs mb-1;
+  content: attr(data-label);
+}
+
+@media (max-width: 768px) {
+  .tr-head {
+    @apply hidden;
+  }
+
+  .tr-body {
+    @apply block border-b border-gray-300 mb-4 py-4;
+  }
+
+  .td-body-data {
+    @apply block w-full py-2 px-0;
+  }
+
+  .td-body-data:first-child {
+    @apply hidden;
+  }
+
+  .td-image-wrap {
+    @apply flex-col md:flex-row;
+  }
+}
+
+.td-checkbox {
+  @apply h-4 w-4;
+  @apply md:h-5 md:w-5;
+}
+
+.td-image-wrap {
+  @apply flex h-full w-full flex-row items-center gap-2;
+  @apply md:gap-3;
+}
+
+.td-image-wrap img {
+  @apply w-12 h-10;
+  @apply md:w-16 md:h-12;
+  @apply lg:w-20 lg:h-16;
+}
+
+.btn-delete {
+  @apply cursor-pointer rounded border border-transparent bg-gray-100 text-red-500 text-xs;
+  @apply md:text-sm;
+}
+
+.btn-edit {
+  @apply cursor-pointer rounded border border-transparent bg-gray-100 text-gray-500 text-xs;
+  @apply md:text-sm;
+}
+
+.btn-effect {
+  @apply focus-within:shadow-gray-200 hover:bg-gray-200 focus:border-gray-800 focus:outline-none;
+}
+
+.td-body-align-center {
+  @apply justify-center flex;
+}

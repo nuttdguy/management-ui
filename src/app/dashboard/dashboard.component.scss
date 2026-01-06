@@ -1,3 +1,5 @@
 .main-content-wrap {
-  @apply flex h-full w-full flex-col px-16 uppercase;
+  @apply flex h-full w-full flex-col px-4 uppercase;
+  @apply md:px-8;
+  @apply lg:px-16;
 }

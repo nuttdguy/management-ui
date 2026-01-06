@@ -1,43 +1,47 @@
-<section class="pl-6 pr-6 h-full w-full">
-  <table class="table w-full mt-3">
+<section class="pl-3 pr-3 h-full w-full overflow-auto">
+  
+  <table class="table w-full mt-2">
+
     <thead class="table-head">
-      <tr tabindex="0" class="table-row-head ">
-        <th class="table-head-title w-3/12">Dish</th>
-        <th class="table-head-title  w-2/12">Name</th>
-        <th class="table-head-title  w-4/12">Description</th>
-        <th class="table-head-title  w-2/12">Price</th>
-        <th class="table-head-title  w-1/12">Actions</th>
+      <tr tabindex="0" class="table-row-head">
+        <th class="table-head-title w-4/12 md:w-3/12 text-xs md:text-sm">Dish</th>
+        <th class="table-head-title w-3/12 md:w-2/12 text-xs md:text-sm">Name</th>
+        <th class="table-head-title w-3/12 md:w-4/12 text-xs md:text-sm">Description</th>
+        <th class="table-head-title w-2/12 text-xs md:text-sm">Price</th>
+        <th class="table-head-title w-2/12 md:w-1/12 text-xs md:text-sm">Actions</th>
       </tr>
     </thead>
 
     <tbody class="table-body">
-
-
-      @for (dish of (dishes$ | async); track dish) {
+      @for (dish of (dishes$ | async); track dish.id) {
         <tr class="table-body-row">
-          <td class="table-body-data w-3/12 h-full  ">
+          <td class="table-body-data w-4/12 md:w-3/12 h-full">
             <div class="bg-contain">
-              <img class="table-img"
+              <img class="table-img w-16 h-12 md:w-24 md:h-16 lg:w-28 lg:h-20 rounded-lg"
                 [src]="dish?.photo?.photoUrl || 'https://via.placeholder.com/150'"
                 [alt]="dish?.name" />
-              </div>
-            </td>
-            <td class="table-body-data w-2/12 format-data">
-              {{dish.name}}
-            </td>
-            <td class="table-body-data w-4/12">
-              {{dish.description}}
-            </td>
-            <td class="table-body-data w-2/12">
-              {{dish.price}}
-            </td>
-            <td class="table-body-data w-1/12 ">
-              <a routerLink="/dashboard/dish/delete" class="btn-delete">
-                Remove Item
-              </a>
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </section>
+            </div>
+          </td>
+          <td class="table-body-data w-3/12 md:w-2/12 format-data text-xs md:text-sm lg:text-base">
+            {{dish.name}}
+          </td>
+          <td class="table-body-data w-3/12 md:w-4/12 text-xs md:text-sm lg:text-base">
+            {{dish.description}}
+          </td>
+          <td class="table-body-data w-2/12 text-xs md:text-sm lg:text-base">
+            {{dish.price}}
+          </td>
+          <td class="table-body-data w-2/12 md:w-1/12">
+            <button class="btn-delete text-xs md:text-sm p-1 md:p-2"
+                    [routerLink]="['/dashboard/dishes/delete', dish.id]"
+                    title="Delete">
+              <svg width="14" height="14" class="md:w-4 md:h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

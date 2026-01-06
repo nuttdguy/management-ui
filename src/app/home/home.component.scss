@@ -3,29 +3,30 @@
 }
 
 .center-container {
-  @apply flex max-h-max min-h-[400px] w-7/12 rounded bg-[rgba(255,255,255,0.9)] pt-1 pb-8 shadow-md;
+  @apply flex max-h-max min-h-[400px] w-11/12 rounded bg-[rgba(255,255,255,0.9)] pt-1 pb-8 shadow-md;
+  @apply md:w-8/12;
+  @apply lg:w-7/12;
 }
 
 .tabs-container {
-  @apply flex h-full w-full flex-col gap-6;
+  @apply flex h-full w-full flex-col gap-4;
+  @apply md:gap-6;
 }
 
 .tab {
-  @apply flex w-full items-end border-b border-solid border-black text-left align-bottom text-3xl font-medium;
+  @apply flex w-full items-end border-b border-solid border-black text-left align-bottom text-2xl font-medium;
+  @apply md:text-3xl;
 }
 
 .tab-label {
-  @apply h-full w-4/12 cursor-pointer px-8 pt-8 pb-6 uppercase last:w-8/12;
+  @apply flex-1 cursor-pointer border-b-2 border-solid border-black py-2 text-center text-sm font-medium leading-4 text-black;
+  @apply md:text-base md:leading-5;
 }
 
 .tab-label-border {
-  @apply border-l border-solid border-black;
+  @apply border-black;
 }
 
 .tab-label-hover {
-  @apply hover:text-[rgba(57,56,60,0.82)] hover:underline-offset-4;
-}
-
-.tab-label-hover {
-  @apply hover:border-b hover:border-l hover:border-solid hover:border-[rgba(109,24,255,0.82)];
+  @apply hover:text-opacity-100;
 }

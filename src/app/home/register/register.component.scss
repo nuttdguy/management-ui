@@ -1,5 +1,6 @@
 .form {
-  @apply flex w-full flex-col items-center justify-center gap-y-3 px-8 font-bold text-black;
+  @apply flex w-full flex-col items-center justify-center gap-y-2 px-4 font-bold text-black;
+  @apply md:gap-y-3 md:px-8;
 }
 
 .input-wrap {
@@ -7,9 +8,10 @@
 }
 
 .btn {
-  @apply mx-2 mt-8 w-10/12  justify-center border-2 border-solid border-blue-900 bg-transparent py-4 px-4 text-2xl font-bold uppercase text-[rgba(0,0,0,0.2)];
+  @apply mx-2 mt-6 w-10/12 justify-center border-2 border-solid border-blue-900 bg-transparent py-3 px-3 text-lg font-bold uppercase text-[rgba(0,0,0,0.2)];
+  @apply md:mt-8 md:py-4 md:px-4 md:text-2xl;
 }
 
 .btn-effect {
-  @apply cursor-pointer text-black hover:border-[rgba(109,24,255,0.82)]  focus:border-[rgba(109,24,255,0.82)];
+  @apply cursor-pointer text-black hover:border-[rgba(109,24,255,0.82)] focus:border-[rgba(109,24,255,0.82)];
 }

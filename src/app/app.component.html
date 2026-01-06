@@ -2,54 +2,33 @@
   <app-top-bar class="topbar-content-wrap" role="banner"></app-top-bar>
 </section>
 
-
 @if (isLoggedIn()) {
-<button [ngClass]="{
-         'min-sidebar-btn': !isMenuOpen(),
-         'extend-sidebar-btn': isMenuOpen()
-       }"
-    (click)="showMenu()"
-    class="sidebar-toggle-btn">
-    <!-- Chevron Right (when sidebar is hidden/contracted) -->
-    @if (!isMenuOpen()) {
-      <svg
-        class="chevron-icon"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth="2"
-        stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-      </svg>
-    }
-    <!-- Chevron Left (when sidebar is expanded) -->
-    @if (isMenuOpen()) {
-      <svg
-        class="chevron-icon"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth="2"
-        stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-      </svg>
-    }
+  <button [ngClass]="{
+           'min-sidebar-btn': !isMenuOpen(),
+           'extend-sidebar-btn': isMenuOpen()
+         }"
+      (click)="showMenu()"
+      class="sidebar-toggle-btn"
+      [attr.aria-label]="isMenuOpen() ? 'Close sidebar' : 'Open sidebar'">
+      @if (!isMenuOpen()) {
+        <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+      }
+      @if (isMenuOpen()) {
+        <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      }
   </button>
-} @else {
 }
 
-@if (isLoggedIn()) {
-  <app-side-bar
-  [ngClass]="{
-    'hide-sidebar': !isMenuOpen(),
-    'extend-sidebar': isMenuOpen()
-  }"
-  (logoutEmitter)="logOut($event)"></app-side-bar>
-}
+<div class="flex h-full w-full flex-row">
+  @if (isLoggedIn() && isMenuOpen()) {
+    <app-side-bar class="w-full sm:w-4/5 md:w-1/5 fixed md:relative top-14 md:top-0 z-30 bg-white"></app-side-bar>
+  }
 
-<section [ngClass]="{
-    'content-full': !isLoggedIn() || !isMenuOpen(),
-    'content-reduce': isLoggedIn() && isMenuOpen()
-  }">
-  <router-outlet></router-outlet>
-</section>
+  <section class="flex-1 h-full w-full overflow-hidden" [ngClass]="{'content-full': !isLoggedIn() || !isMenuOpen(), 'content-reduce': isLoggedIn() && isMenuOpen()}">
+    <router-outlet></router-outlet>
+  </section>
+</div>

@@ -26,7 +26,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
       {
         id: '1',
         name: 'Italian Bistro Main',
-        photoUrl: 'https://images.unsplash.com/photo-1517521318897-c32b13d5ec7f?w=400',
+        photoUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
       },
     ],
   },
@@ -46,7 +46,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
       {
         id: '2',
         name: 'Tokyo Express Main',
-        photoUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',
+        photoUrl: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80',
       },
     ],
   },
@@ -66,7 +66,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
       {
         id: '3',
         name: 'El Mariachi Main',
-        photoUrl: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400',
+        photoUrl: 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80',
       },
     ],
   },
@@ -86,7 +86,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
       {
         id: '4',
         name: 'The Grill House Main',
-        photoUrl: 'https://images.unsplash.com/photo-1504674900769-02538ea7c3fa?w=400',
+        photoUrl: 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80',
       },
     ],
   },
@@ -102,7 +102,7 @@ export const MOCK_DISHES: Dish[] = [
     photo: {
       id: '1',
       name: 'Margherita',
-      photoUrl: 'https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=300',
+      photoUrl: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd6?auto=format&fit=crop&w=600&q=80',
     },
   },
   {
@@ -114,7 +114,7 @@ export const MOCK_DISHES: Dish[] = [
     photo: {
       id: '2',
       name: 'Fettuccine',
-      photoUrl: 'https://images.unsplash.com/photo-1645112411341-6c4ee32510d8?w=300',
+      photoUrl: 'https://images.unsplash.com/photo-1586769411796-5d5e82f2c5f4?auto=format&fit=crop&w=600&q=80',
     },
   },
   {
@@ -126,7 +126,7 @@ export const MOCK_DISHES: Dish[] = [
     photo: {
       id: '3',
       name: 'California Roll',
-      photoUrl: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=300',
+      photoUrl: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&q=80',
     },
   },
   {
@@ -138,7 +138,7 @@ export const MOCK_DISHES: Dish[] = [
     photo: {
       id: '4',
       name: 'Tonkotsu',
-      photoUrl: 'https://images.unsplash.com/photo-1618164436241-4473940571db?w=300',
+      photoUrl: 'https://images.unsplash.com/photo-1528715471579-d1bc0c1eb13a?auto=format&fit=crop&w=600&q=80',
     },
   },
   {
@@ -150,7 +150,7 @@ export const MOCK_DISHES: Dish[] = [
     photo: {
       id: '5',
       name: 'Carne Asada',
-      photoUrl: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=300',
+      photoUrl: 'https://foodish-api.com/images/dosa/dosa34.jpg',
     },
   },
   {
@@ -162,7 +162,7 @@ export const MOCK_DISHES: Dish[] = [
     photo: {
       id: '6',
       name: 'Ribeye',
-      photoUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300',
+      photoUrl: 'https://images.unsplash.com/photo-1559050019-6b509a68e480?auto=format&fit=crop&w=600&q=80',
     },
   },
 ];

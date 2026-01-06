@@ -1,51 +1,159 @@
-.table-title {
-  @apply w-full border-b border-solid border-gray-400 py-4 text-xl uppercase leading-6 text-gray-800;
-}
-
 .table-main {
-  @apply flex w-full flex-col whitespace-nowrap;
+  @apply w-full border-collapse;
 }
 
+.table-title {
+  @apply px-2 py-3 text-sm font-semibold;
+  @apply sm:text-base;
+  @apply md:px-0 md:py-4 md:text-lg;
+  @apply lg:text-2xl;
+}
+
+/* Mobile: Card layout */
+@media (max-width: 768px) {
+  .tr-head {
+    @apply hidden;
+  }
+
+  .tr-body {
+    @apply block bg-white rounded-lg shadow-md overflow-hidden mb-4 border border-gray-200 hover:shadow-lg transition-shadow;
+  }
+
+  .td-body-data {
+    @apply block w-full py-1 px-0;
+    @apply before:content-[attr(data-label)] before:font-bold before:text-gray-600 before:block before:text-xs before:mb-1;
+  }
+
+  .td-body-data:first-child {
+    @apply hidden;
+  }
+
+  /* Card image container */
+  .restaurant-card-image {
+    @apply relative w-full h-48 overflow-hidden bg-gray-200;
+  }
+
+  .restaurant-card-image img {
+    @apply w-full h-full object-cover;
+  }
+
+  .restaurant-badge {
+    @apply absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded;
+  }
+
+  .restaurant-card-header {
+    @apply p-4;
+  }
+
+  .restaurant-card-title {
+    @apply text-lg font-semibold text-gray-800 mb-1;
+  }
+
+  .restaurant-card-location {
+    @apply text-sm text-gray-600 mb-3;
+  }
+
+  .restaurant-card-body {
+    @apply px-4 pb-4;
+  }
+
+  .restaurant-card-rating {
+    @apply flex items-center gap-2 mb-3;
+  }
+
+  .restaurant-card-rating-stars {
+    @apply text-yellow-400 text-sm;
+  }
+
+  .restaurant-card-rating-count {
+    @apply text-gray-600 text-xs;
+  }
+
+  .restaurant-card-distance {
+    @apply text-gray-600 text-xs;
+  }
+
+  .restaurant-card-price {
+    @apply text-green-600 font-bold text-lg mb-3;
+  }
+
+  .restaurant-card-discount {
+    @apply text-red-500 text-sm font-semibold mb-3;
+  }
+
+  .restaurant-card-actions {
+    @apply flex gap-2;
+  }
+
+  .restaurant-card-actions button {
+    @apply flex-1 py-2 px-3 rounded font-medium text-sm transition-all;
+  }
+
+  .btn-view {
+    @apply bg-indigo-600 text-white hover:bg-indigo-700;
+  }
+
+  .btn-like {
+    @apply bg-gray-200 text-gray-700 hover:bg-gray-300;
+  }
+
+  /* Hide table-specific cells on mobile */
+  .restaurant-cell {
+    @apply before:hidden;
+  }
+}
+
+/* Tablet & Desktop */
 .tr-head {
-  @apply flex h-16 w-full flex-row items-center justify-items-start text-sm leading-3 focus:outline-none;
+  @apply h-auto py-2;
+  @apply md:py-3 md:h-16;
 }
 
 .tr-head-title {
-  @apply text-start font-normal uppercase tracking-wider;
+  @apply px-2 py-2 text-xs font-medium;
+  @apply md:px-4 md:py-3 md:text-sm;
 }
 
 .tr-body {
-  @apply flex h-20 w-full flex-row items-center justify-items-center text-sm capitalize leading-none focus:outline-none;
+  @apply h-auto py-2;
+  @apply md:py-3 md:h-20;
 }
 
 .td-body-data {
-  @apply flex-initial items-center justify-center whitespace-normal break-words px-2 leading-6;
-}
-
-.td-body-align-center {
-  @apply flex items-center justify-center;
+  @apply px-2 py-2 text-xs;
+  @apply md:px-4 md:py-3 md:text-sm;
 }
 
 .td-checkbox {
-  @apply relative h-5 w-5 cursor-pointer rounded border border-gray-400 bg-white;
-}
-
-.td-checkbox-effect {
-  @apply focus:outline-none focus:ring-2 focus:ring-gray-400  dark:bg-gray-800;
+  @apply h-4 w-4;
+  @apply md:h-5 md:w-5;
 }
 
 .td-image-wrap {
-  @apply flex h-full w-full flex-row items-center;
+  @apply flex h-full w-full flex-row items-center gap-2;
+  @apply md:gap-3;
+}
+
+.td-image-wrap img {
+  @apply w-12 h-10;
+  @apply md:w-16 md:h-12;
+  @apply lg:w-20 lg:h-16;
 }
 
 .btn-delete {
-  @apply cursor-pointer rounded border border-transparent bg-gray-100 p-2 text-red-500;
+  @apply cursor-pointer rounded border border-transparent bg-red-100 text-red-600 text-xs p-2;
+  @apply md:text-sm hover:bg-red-200;
 }
 
 .btn-edit {
-  @apply cursor-pointer rounded border border-transparent bg-gray-100 p-2 text-gray-500;
+  @apply cursor-pointer rounded border border-transparent bg-blue-100 text-blue-600 text-xs p-2;
+  @apply md:text-sm hover:bg-blue-200;
 }
 
 .btn-effect {
   @apply focus-within:shadow-gray-200 hover:bg-gray-200 focus:border-gray-800 focus:outline-none;
+}
+
+.td-body-align-center {
+  @apply justify-center flex;
 }

@@ -66,11 +66,22 @@ export class LoginComponent implements OnInit, OnDestroy {
         this.router.navigate(['dashboard']);
       },
       error: (err: HttpErrorResponse) => {
-        // Show the error message from the response body or status text
-        const message = err.status === 401 ? 'Invalid email or password' : err.statusText || 'An error occurred';
-        this.displayMessage({
-          message: message,
-        });
+        console.error('Login error:', err);
+        
+        // Handle different error scenarios
+        let errorMessage = 'An error occurred during login';
+        
+        if (err.status === 401) {
+          errorMessage = 'Invalid email or password. Please try again.';
+        } else if (err.status === 0) {
+          errorMessage = 'Unable to connect to server. Please check your connection.';
+        } else if (err.error?.message) {
+          errorMessage = err.error.message;
+        } else if (err.statusText) {
+          errorMessage = err.statusText;
+        }
+        
+        this.displayMessage({ message: errorMessage });
       },
       complete: () => {
         this.loginForm.reset();
@@ -93,7 +104,8 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   displayMessage(data: any) {
-    this.message.set(data?.message);
+    const messageText = typeof data === 'string' ? data : data?.message || 'An error occurred';
+    this.message.set(messageText);
     setTimeout(() => {
       this.message.set('');
     }, 5000);

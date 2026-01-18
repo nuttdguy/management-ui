@@ -1,6 +1,6 @@
 .form {
-  @apply flex w-full flex-col items-center justify-center gap-y-2 px-4 font-bold text-black;
-  @apply md:gap-y-3 md:px-8;
+  @apply flex w-full flex-col items-center justify-center gap-y-2 px-4 text-lg text-black;
+  @apply md:gap-y-3 md:px-8 md:text-2xl;
 }
 
 .input-wrap {

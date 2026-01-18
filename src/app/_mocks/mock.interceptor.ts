@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpEvent, HttpInterceptor, HttpHandler, HttpRequest, HttpResponse } from '@angular/common/http';
-import { Observable, of, delay } from 'rxjs';
+import { HttpEvent, HttpInterceptor, HttpHandler, HttpRequest, HttpResponse, HttpErrorResponse } from '@angular/common/http';
+import { Observable, of, delay, throwError } from 'rxjs';
 import { MOCK_USER, MOCK_RESTAURANTS, MOCK_DISHES } from './mock-data';
 
 @Injectable()
@@ -18,17 +18,15 @@ export class MockInterceptor implements HttpInterceptor {
 
     // Login endpoint
     if (req.url.includes('auth/login')) {
-      // Try to get credentials from headers first (AuthService sends them here)
       let userName = req.headers.get('userName');
       let password = req.headers.get('password');
       
-      // Fallback to body if not in headers
       if (!userName && !password && req.body) {
         userName = req.body.userName;
         password = req.body.password;
       }
 
-      console.log('Login attempt:', { userName, mockUser: MOCK_USER.userName });
+      console.log('Login attempt:', { userName, password });
 
       if (userName === MOCK_USER.userName && password === MOCK_USER.password) {
         const response = new HttpResponse({
@@ -41,13 +39,13 @@ export class MockInterceptor implements HttpInterceptor {
         });
         return of(response).pipe(delay(500));
       } else {
-        return of(
-          new HttpResponse({
-            status: 401,
-            statusText: 'Unauthorized',
-            body: { message: 'Invalid credentials' },
-          })
-        ).pipe(delay(500));
+        // Return proper error response
+        return throwError(() => new HttpErrorResponse({
+          error: { message: 'Invalid email or password' },
+          status: 401,
+          statusText: 'Unauthorized',
+          url: req.url
+        })).pipe(delay(500));
       }
     }
 

@@ -2,7 +2,7 @@ import { Restaurant } from '../models/restaurant';
 import { Dish } from '../models/dish';
 
 export const MOCK_USER = {
-  userName: 'admin@example.com',
+  userName: 'admin@ui.com',
   password: 'Admin123!',
   firstName: 'Admin',
   lastName: 'User',

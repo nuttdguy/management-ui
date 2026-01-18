@@ -19,12 +19,16 @@
 }
 
 .tab-label {
-  @apply flex-1 cursor-pointer border-b-2 border-solid border-black py-2 text-center text-sm font-medium leading-4 text-black;
-  @apply md:text-base md:leading-5;
+  @apply flex-1 cursor-pointer border-b border-solid border-black py-8 text-center text-2xl font-normal uppercase leading-4 text-black;
+  @apply md:text-2xl md:leading-5;
+}
+
+.tab-label:first-child {
+  @apply border-r border-solid border-black;
 }
 
 .tab-label-border {
-  @apply border-black;
+  @apply border-x-black;
 }
 
 .tab-label-hover {
